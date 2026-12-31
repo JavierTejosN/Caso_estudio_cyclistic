@@ -30,14 +30,14 @@ Además de la campaña principal de conversión al plan anual, el análisis deri
 ### 3. Procesar (*Process*)
 * **Herramienta elegida:** **Google BigQuery SQL**.
 * **Integración:** Unión de los 12 meses (`UNION ALL`) en la tabla `full_viajes`, aplicando `CAST(ride_id AS STRING)` en octubre y noviembre de 2026 para resolver incompatibilidades en tipo de dato.
-* **Auditoría y limpieza** (ver archivo [`cyclistic Limpieza y analisis.sql`](./cyclistic Limpieza y analisis.sql)):
+* **Auditoría y limpieza** (ver archivo [`cyclistic Limpieza y analisis.sql`](./cyclistic%Limpieza%y%analisis.sql)):
   * **35** `ride_id` duplicados → eliminados con `QUALIFY ROW_NUMBER() OVER(PARTITION BY ride_id ORDER BY started_at) = 1`.
   * **1.305.595** nulos en `start_station_name` y **1.371.519** nulos en `end_station_name` → excluidos.
   * **159.281** viajes `< 1 min`, **2.253** con duración `<= 0` y **5.053** viajes `> 24 h` → excluidos.
 * **Resultado:** Tabla `full_viajes_limpia` validada con **4.215.320 filas limpias** y nuevas columnas temporales (`ride_length_minutes`, `day_of_week`, `month`, `start_hour`).
 
 ### 4. Analizar (*Analyze*)
-Consultas exploratorias ejecutadas en BigQuery SQL y consolidadas en [`Cyclistic Fase 4.xlsx`](./Cyclistic Fase 4.xlsx):
+Consultas exploratorias ejecutadas en BigQuery SQL y consolidadas en [`Cyclistic Fase 4.xlsx`](./Cyclistic%Fase%4.xlsx):
 * **Dos perfiles claros de uso:** Los miembros concentran el **76,98%** de sus viajes en días hábiles, mientras que los casuales realizan el **37,56%** los fines de semana (vs. **23,02%** de los miembros).
 * **Duración de viaje en fines de semana:** Los casuales realizan recorridos mucho más largos los sábados (**22,6 min**) y domingos (**22,8 min**) que los miembros (**~13,5 min**).
 * **Segmento laboral convertible:** El **37,19%** de los viajes casuales entre semana ocurre en horario laboral, replicando los picos de entrada (**7:00–8:00 AM**) y salida (**16:00–18:00 PM**) de los miembros.
